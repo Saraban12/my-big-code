@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Ultimate Future Tech Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-orbitron { font-family: 'Orbitron', monospace; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+        }
+        
+        .glow-orange {
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.6);
+        }
+        
+        .glow-pink {
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+        }
+        
+        .glow-yellow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        .glow-lime {
+            box-shadow: 0 0 20px rgba(50, 205, 50, 0.6);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a0033 0%, #330066 25%, #660099 50%, #4d0080 75%, #1a0033 100%);
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, #1a0033 0%, #330066 25%, #660099 50%, #4d0080 75%, #1a0033 100%); }
+            25% { background: linear-gradient(135deg, #330066 0%, #660099 25%, #ff1493 50%, #ff6347 75%, #330066 100%); }
+            50% { background: linear-gradient(135deg, #660099 0%, #ff1493 25%, #ffa500 50%, #32cd32 75%, #660099 100%); }
+            75% { background: linear-gradient(135deg, #ff1493 0%, #ffa500 25%, #32cd32 50%, #1a0033 75%, #ff1493 100%); }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(255, 20, 147, 0.4);
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 20, 147, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(255, 20, 147, 1); }
+        }
+        
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(3deg); }
+            50% { transform: translateY(-8px) rotate(0deg); }
+            75% { transform: translateY(-20px) rotate(-3deg); }
+        }
+        
+        .wiggle {
+            animation: wiggle 3s ease-in-out infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1.1); }
+            75% { transform: rotate(-5deg) scale(1.05); }
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(45deg, #ff1493, #ffa500, #32cd32, #1e90ff, #9370db);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 3s ease-in-out infinite;
+        }
+        
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .bounce-fun {
+            animation: bounce-fun 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce-fun {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-20px) scale(1.1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+            75% { transform: translateY(-25px) scale(1.15); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(90deg); opacity: 0.8; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ff1493;
+            border-radius: 50%;
+            animation: particle 4s infinite;
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        @keyframes particle {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-50px) scale(1.5) rotate(180deg); opacity: 0.8; }
+            100% { transform: translateY(-120px) scale(0) rotate(360deg); opacity: 0; }
+        }
+        
+        .modal {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .rating-stars {
+            color: #fbbf24;
+            text-shadow: 0 0 10px #fbbf24;
+        }
+        
+        .category-expanded {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        
+        .category-collapsed {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        
+        .chat-bubble {
+            animation: chatBubble 0.3s ease-out;
+        }
+        
+        @keyframes chatBubble {
+            0% { transform: scale(0) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        
+        .wishlist-heart {
+            transition: all 0.3s ease;
+        }
+        
+        .wishlist-heart.active {
+            color: #ef4444;
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px #ef4444);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-white font-inter overflow-x-hidden">
+    <!-- Particle Background -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 0.5s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1.5s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 3.5s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/30 backdrop-blur-xl border-b border-blue-500/30">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-orbitron text-3xl font-black rainbow-text glow-pink wiggle">NEXUS</div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" class="text-sm hover:text-pink-400 transition-all duration-300 hover:scale-110">Products</a>
+                    <a href="#categories" class="text-sm hover:text-orange-400 transition-all duration-300 hover:scale-110">Categories</a>
+                    <a href="#about" class="text-sm hover:text-yellow-400 transition-all duration-300 hover:scale-110">About</a>
+                    <a href="#" class="text-sm hover:text-lime-400 transition-all duration-300 hover:scale-110">Support</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('authModal')" class="bg-gradient-to-r from-pink-600 to-orange-600 hover:from-pink-700 hover:to-orange-700 px-3 py-1.5 rounded-lg transition-all duration-300 glow-pink text-sm bounce-fun">
+                        Sign In
+                    </button>
+                    <button onclick="openModal('searchModal')" class="p-2 hover:bg-white/10 rounded-lg transition-all duration-300 hover:scale-110">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <button onclick="openModal('wishlistModal')" class="p-2 hover:bg-white/10 rounded-lg transition-all duration-300 hover:scale-110 relative">
+                        <svg class="w-6 h-6 text-red-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-xs rounded-full w-5 h-5 flex items-center justify-center" id="wishlistCount">0</span>
+                    </button>
+                    <button onclick="openModal('cartModal')" class="p-2 hover:bg-white/10 rounded-lg transition-all duration-300 hover:scale-110 relative">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-xs rounded-full w-5 h-5 flex items-center justify-center" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 fade-in">
+                <h1 class="font-orbitron text-7xl md:text-9xl font-black mb-8 rainbow-text bounce-fun">
+                    FUTURE IS NOW
+                </h1>
+                <p class="text-2xl text-pink-200 max-w-3xl mx-auto mb-12 leading-relaxed wiggle">
+                    Experience tomorrow's technology today. Premium AI-powered devices, quantum computing, and revolutionary innovations that reshape reality.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-gradient-to-r from-pink-600 to-orange-600 hover:from-pink-700 hover:to-orange-700 px-10 py-5 rounded-xl font-bold text-xl pulse-glow transition-all duration-300 hover:scale-110 hover:rotate-3">
+                        Explore Collection
+                    </button>
+                    <button class="border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black px-10 py-5 rounded-xl font-bold text-xl transition-all duration-300 hover:scale-110 hover:rotate-3 glow-yellow floating">
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-orbitron text-6xl font-black text-center mb-20 rainbow-text bounce-fun">About NEXUS</h2>
+            
+            <!-- Company Story -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+                <div class="fade-in">
+                    <h3 class="font-orbitron text-4xl font-bold mb-8 text-pink-400 wiggle">Our Story</h3>
+                    <p class="text-xl text-pink-200 mb-6 leading-relaxed">
+                        Founded in 2024 by a team of visionary scientists and tech enthusiasts, NEXUS emerged from a simple yet ambitious dream: to make tomorrow's technology accessible today.
+                    </p>
+                    <p class="text-xl text-orange-200 mb-6 leading-relaxed">
+                        We started in a garage with nothing but wild ideas and unlimited passion. Today, we're pioneering the future with quantum computing, AI consciousness, and reality-bending innovations.
+                    </p>
+                    <p class="text-xl text-yellow-200 leading-relaxed">
+                        Every product we create pushes the boundaries of what's possible, turning science fiction into science fact.
+                    </p>
+                </div>
+                <div class="relative">
+                    <div class="w-full h-96 bg-gradient-to-br from-pink-600/30 to-orange-600/30 rounded-3xl flex items-center justify-center floating border-4 border-pink-400/50">
+                        <div class="text-center">
+                            <div class="w-32 h-32 bg-gradient-to-r from-pink-400 to-orange-400 rounded-full mx-auto mb-6 flex items-center justify-center spin-slow">
+                                <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-orbitron text-2xl font-bold text-pink-400 wiggle">Innovation Hub</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="grid md:grid-cols-2 gap-12 mb-20">
+                <div class="bg-gradient-to-br from-pink-900/40 to-orange-900/40 rounded-3xl p-10 border-2 border-pink-400/30 card-hover">
+                    <div class="w-20 h-20 bg-pink-600/30 rounded-full flex items-center justify-center mx-auto mb-8 bounce-fun">
+                        <svg class="w-10 h-10 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-3xl font-bold text-center mb-6 text-pink-400">Our Mission</h3>
+                    <p class="text-lg text-pink-200 text-center leading-relaxed">
+                        To democratize cutting-edge technology and make the impossible possible for everyone. We believe the future shouldn't wait.
+                    </p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-900/40 to-yellow-900/40 rounded-3xl p-10 border-2 border-orange-400/30 card-hover">
+                    <div class="w-20 h-20 bg-orange-600/30 rounded-full flex items-center justify-center mx-auto mb-8 wiggle">
+                        <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-3xl font-bold text-center mb-6 text-orange-400">Our Vision</h3>
+                    <p class="text-lg text-orange-200 text-center leading-relaxed">
+                        A world where technology enhances human potential infinitely, where imagination is the only limit to what we can achieve.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="text-center mb-16">
+                <h3 class="font-orbitron text-5xl font-bold mb-12 rainbow-text wiggle">Meet Our Team</h3>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="bg-gradient-to-br from-pink-900/40 to-purple-900/40 rounded-2xl p-8 card-hover border border-pink-400/30">
+                        <div class="w-24 h-24 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl font-bold floating">
+                            Z
+                        </div>
+                        <h4 class="font-orbitron font-bold text-xl mb-2 text-pink-400">Dr. Zara Chen</h4>
+                        <p class="text-pink-200 mb-2">Quantum Physics Lead</p>
+                        <p class="text-sm text-pink-300">Pioneer in quantum consciousness</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-900/40 to-red-900/40 rounded-2xl p-8 card-hover border border-orange-400/30">
+                        <div class="w-24 h-24 bg-gradient-to-r from-orange-400 to-red-400 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl font-bold bounce-fun">
+                            M
+                        </div>
+                        <h4 class="font-orbitron font-bold text-xl mb-2 text-orange-400">Marcus Rodriguez</h4>
+                        <p class="text-orange-200 mb-2">AI Architecture Director</p>
+                        <p class="text-sm text-orange-300">Creator of sentient algorithms</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-900/40 to-green-900/40 rounded-2xl p-8 card-hover border border-yellow-400/30">
+                        <div class="w-24 h-24 bg-gradient-to-r from-yellow-400 to-green-400 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl font-bold wiggle">
+                            A
+                        </div>
+                        <h4 class="font-orbitron font-bold text-xl mb-2 text-yellow-400">Aria Nakamura</h4>
+                        <p class="text-yellow-200 mb-2">Biotech Innovation Chief</p>
+                        <p class="text-sm text-yellow-300">Human enhancement specialist</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-900/40 to-blue-900/40 rounded-2xl p-8 card-hover border border-green-400/30">
+                        <div class="w-24 h-24 bg-gradient-to-r from-green-400 to-blue-400 rounded-full mx-auto mb-6 flex items-center justify-center text-3xl font-bold spin-slow">
+                            K
+                        </div>
+                        <h4 class="font-orbitron font-bold text-xl mb-2 text-green-400">Kai Thompson</h4>
+                        <p class="text-green-200 mb-2">Space Tech Engineer</p>
+                        <p class="text-sm text-green-300">Interstellar travel pioneer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fun Stats -->
+            <div class="bg-gradient-to-r from-pink-900/30 to-orange-900/30 rounded-3xl p-12 border-2 border-pink-400/30">
+                <h3 class="font-orbitron text-4xl font-bold text-center mb-12 rainbow-text bounce-fun">Mind-Blowing Stats</h3>
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div class="wiggle">
+                        <div class="text-5xl font-black text-pink-400 mb-4">50K+</div>
+                        <p class="text-pink-200 font-semibold">Happy Customers</p>
+                    </div>
+                    <div class="floating">
+                        <div class="text-5xl font-black text-orange-400 mb-4">127</div>
+                        <p class="text-orange-200 font-semibold">Futuristic Products</p>
+                    </div>
+                    <div class="bounce-fun">
+                        <div class="text-5xl font-black text-yellow-400 mb-4">99.9%</div>
+                        <p class="text-yellow-200 font-semibold">Customer Satisfaction</p>
+                    </div>
+                    <div class="spin-slow">
+                        <div class="text-5xl font-black text-lime-400 mb-4">∞</div>
+                        <p class="text-lime-200 font-semibold">Possibilities Unlocked</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-20 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-orbitron text-5xl font-black text-center mb-16 rainbow-text wiggle">Featured Products</h2>
+            <div id="productsGrid" class="grid md:grid-cols-3 lg:grid-cols-4 gap-10">
+                <!-- Product 1 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-pink-500/30 relative overflow-hidden" data-name="QuantumDisplay Pro" data-category="ai" data-price="2999">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'QuantumDisplay Pro')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 wiggle">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-pink-600/30 to-orange-600/30 rounded-2xl mb-8 flex items-center justify-center floating relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse"></div>
+                        <svg class="w-32 h-32 text-pink-400 bounce-fun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-pink-400">QuantumDisplay Pro</h3>
+                    <p class="text-pink-200 mb-4 text-lg">8K Holographic Monitor with AI Enhancement</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★★</div>
+                        <span class="ml-2 text-pink-300">(4.9) 2,847 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-pink-400">$2,999</span>
+                            <span class="text-pink-500 line-through ml-2">$3,499</span>
+                        </div>
+                        <button onclick="addToCart('QuantumDisplay Pro', 2999)" class="bg-pink-600 hover:bg-pink-700 px-6 py-3 rounded-xl transition-all duration-300 glow-pink hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-orange-500/30 relative overflow-hidden" data-name="NeuroLink Phone" data-category="ai" data-price="1899">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'NeuroLink Phone')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 bounce-fun">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-orange-600/30 to-yellow-600/30 rounded-2xl mb-8 flex items-center justify-center floating relative overflow-hidden" style="animation-delay: 0.5s;">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse" style="animation-delay: 1s;"></div>
+                        <svg class="w-32 h-32 text-orange-400 wiggle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-orange-400">NeuroLink Phone</h3>
+                    <p class="text-orange-200 mb-4 text-lg">Mind-controlled smartphone with quantum processor</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★★</div>
+                        <span class="ml-2 text-orange-300">(4.8) 1,923 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-orange-400">$1,899</span>
+                            <span class="text-orange-500 line-through ml-2">$2,299</span>
+                        </div>
+                        <button onclick="addToCart('NeuroLink Phone', 1899)" class="bg-orange-600 hover:bg-orange-700 px-6 py-3 rounded-xl transition-all duration-300 glow-orange hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-yellow-500/30 relative overflow-hidden" data-name="AR Vision Lens" data-category="ai" data-price="3499">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'AR Vision Lens')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 spin-slow">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-yellow-600/30 to-lime-600/30 rounded-2xl mb-8 flex items-center justify-center floating relative overflow-hidden" style="animation-delay: 1s;">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse" style="animation-delay: 2s;"></div>
+                        <svg class="w-32 h-32 text-yellow-400 floating" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-yellow-400">AR Vision Lens</h3>
+                    <p class="text-yellow-200 mb-4 text-lg">Augmented reality contact lenses with AI assistant</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★☆</div>
+                        <span class="ml-2 text-yellow-300">(4.7) 856 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-yellow-400">$3,499</span>
+                            <span class="text-yellow-500 line-through ml-2">$3,999</span>
+                        </div>
+                        <button onclick="addToCart('AR Vision Lens', 3499)" class="bg-yellow-600 hover:bg-yellow-700 px-6 py-3 rounded-xl transition-all duration-300 glow-yellow hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-lime-500/30 relative overflow-hidden" data-name="Quantum Battery" data-category="energy" data-price="1599">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'Quantum Battery')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 floating">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-lime-600/30 to-green-600/30 rounded-2xl mb-8 flex items-center justify-center wiggle relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse"></div>
+                        <svg class="w-32 h-32 text-lime-400 bounce-fun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-lime-400">Quantum Battery</h3>
+                    <p class="text-lime-200 mb-4 text-lg">Infinite energy storage with quantum cells</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★★</div>
+                        <span class="ml-2 text-lime-300">(4.9) 1,234 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-lime-400">$1,599</span>
+                            <span class="text-lime-500 line-through ml-2">$1,999</span>
+                        </div>
+                        <button onclick="addToCart('Quantum Battery', 1599)" class="bg-lime-600 hover:bg-lime-700 px-6 py-3 rounded-xl transition-all duration-300 glow-lime hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-cyan-500/30 relative overflow-hidden" data-name="Gravity Manipulator" data-category="space" data-price="9999">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'Gravity Manipulator')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 spin-slow">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-cyan-600/30 to-blue-600/30 rounded-2xl mb-8 flex items-center justify-center floating relative overflow-hidden" style="animation-delay: 1.5s;">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse" style="animation-delay: 2.5s;"></div>
+                        <svg class="w-32 h-32 text-cyan-400 wiggle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-cyan-400">Gravity Manipulator</h3>
+                    <p class="text-cyan-200 mb-4 text-lg">Control gravitational fields with precision</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★☆</div>
+                        <span class="ml-2 text-cyan-300">(4.6) 567 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-cyan-400">$9,999</span>
+                            <span class="text-cyan-500 line-through ml-2">$12,999</span>
+                        </div>
+                        <button onclick="addToCart('Gravity Manipulator', 9999)" class="bg-cyan-600 hover:bg-cyan-700 px-6 py-3 rounded-xl transition-all duration-300 glow hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-purple-500/30 relative overflow-hidden" data-name="DNA Optimizer" data-category="bio" data-price="5999">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'DNA Optimizer')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 bounce-fun">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-purple-600/30 to-pink-600/30 rounded-2xl mb-8 flex items-center justify-center floating relative overflow-hidden" style="animation-delay: 2s;">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse" style="animation-delay: 3s;"></div>
+                        <svg class="w-32 h-32 text-purple-400 spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-purple-400">DNA Optimizer</h3>
+                    <p class="text-purple-200 mb-4 text-lg">Enhance your genetic potential safely</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★★</div>
+                        <span class="ml-2 text-purple-300">(4.8) 892 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-purple-400">$5,999</span>
+                            <span class="text-purple-500 line-through ml-2">$7,499</span>
+                        </div>
+                        <button onclick="addToCart('DNA Optimizer', 5999)" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-xl transition-all duration-300 glow hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-red-500/30 relative overflow-hidden" data-name="Neural Processor" data-category="ai" data-price="899">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'Neural Processor')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 wiggle">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-red-600/30 to-orange-600/30 rounded-2xl mb-8 flex items-center justify-center bounce-fun relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse"></div>
+                        <svg class="w-32 h-32 text-red-400 floating" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-red-400">Neural Processor</h3>
+                    <p class="text-red-200 mb-4 text-lg">Brain-computer interface chip</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★★</div>
+                        <span class="ml-2 text-red-300">(4.9) 3,456 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-red-400">$899</span>
+                            <span class="text-red-500 line-through ml-2">$1,199</span>
+                        </div>
+                        <button onclick="addToCart('Neural Processor', 899)" class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-xl transition-all duration-300 glow hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card bg-gray-900/60 backdrop-blur-sm rounded-3xl p-8 card-hover border border-indigo-500/30 relative overflow-hidden" data-name="Fusion Generator" data-category="energy" data-price="4999">
+                    <div class="absolute top-4 right-4 flex space-x-2">
+                        <button onclick="toggleWishlist(this, 'Fusion Generator')" class="wishlist-heart p-2 hover:bg-white/10 rounded-full transition-all duration-300 spin-slow">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full h-56 bg-gradient-to-br from-indigo-600/30 to-purple-600/30 rounded-2xl mb-8 flex items-center justify-center wiggle relative overflow-hidden" style="animation-delay: 2.5s;">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-pulse" style="animation-delay: 3.5s;"></div>
+                        <svg class="w-32 h-32 text-indigo-400 bounce-fun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron text-2xl font-bold mb-3 text-indigo-400">Fusion Generator</h3>
+                    <p class="text-indigo-200 mb-4 text-lg">Compact nuclear fusion power source</p>
+                    <div class="flex items-center mb-4">
+                        <div class="rating-stars text-xl">★★★★☆</div>
+                        <span class="ml-2 text-indigo-300">(4.7) 678 reviews</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-3xl font-bold text-indigo-400">$4,999</span>
+                            <span class="text-indigo-500 line-through ml-2">$6,499</span>
+                        </div>
+                        <button onclick="addToCart('Fusion Generator', 4999)" class="bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-xl transition-all duration-300 glow hover:scale-105 hover:rotate-3 font-semibold">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-orbitron text-5xl font-black text-center mb-16 rainbow-text bounce-fun">Explore Categories</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- AI Devices Category -->
+                <div class="bg-gradient-to-br from-pink-600/20 to-pink-800/20 rounded-2xl p-8 hover:from-pink-600/30 hover:to-pink-800/30 transition-all duration-500 cursor-pointer border border-pink-500/30 card-hover">
+                    <div class="w-20 h-20 bg-pink-600/30 rounded-full flex items-center justify-center mx-auto mb-6 bounce-fun">
+                        <svg class="w-10 h-10 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-xl mb-3 text-center text-pink-400">AI Devices</h3>
+                    <p class="text-pink-200 text-center mb-4">Smart AI-powered gadgets</p>
+                    <button onclick="toggleCategory('ai-category')" class="w-full bg-pink-600/20 hover:bg-pink-600/40 py-2 rounded-lg transition-all duration-300 hover:scale-105">
+                        View Products
+                    </button>
+                    <div id="ai-category" class="category-collapsed mt-4">
+                        <div class="space-y-3 pt-4 border-t border-pink-500/20">
+                            <div class="flex justify-between items-center p-3 bg-pink-600/10 rounded-lg wiggle">
+                                <span>Neural Processor</span>
+                                <span class="text-pink-400">$899</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-pink-600/10 rounded-lg floating">
+                                <span>AI Assistant Hub</span>
+                                <span class="text-pink-400">$1,299</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-pink-600/10 rounded-lg bounce-fun">
+                                <span>Smart Brain Interface</span>
+                                <span class="text-pink-400">$2,199</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Energy Tech Category -->
+                <div class="bg-gradient-to-br from-purple-600/20 to-purple-800/20 rounded-2xl p-8 hover:from-purple-600/30 hover:to-purple-800/30 transition-all duration-500 cursor-pointer border border-purple-500/30 card-hover">
+                    <div class="w-20 h-20 bg-purple-600/30 rounded-full flex items-center justify-center mx-auto mb-6 floating" style="animation-delay: 0.5s;">
+                        <svg class="w-10 h-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-xl mb-3 text-center">Energy Tech</h3>
+                    <p class="text-gray-400 text-center mb-4">Quantum power solutions</p>
+                    <button onclick="toggleCategory('energy-category')" class="w-full bg-purple-600/20 hover:bg-purple-600/40 py-2 rounded-lg transition-all duration-300">
+                        View Products
+                    </button>
+                    <div id="energy-category" class="category-collapsed mt-4">
+                        <div class="space-y-3 pt-4 border-t border-purple-500/20">
+                            <div class="flex justify-between items-center p-3 bg-purple-600/10 rounded-lg">
+                                <span>Quantum Battery</span>
+                                <span class="text-purple-400">$1,599</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-purple-600/10 rounded-lg">
+                                <span>Fusion Generator</span>
+                                <span class="text-purple-400">$4,999</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-purple-600/10 rounded-lg">
+                                <span>Solar Amplifier</span>
+                                <span class="text-purple-400">$799</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Space Tech Category -->
+                <div class="bg-gradient-to-br from-cyan-600/20 to-cyan-800/20 rounded-2xl p-8 hover:from-cyan-600/30 hover:to-cyan-800/30 transition-all duration-500 cursor-pointer border border-cyan-500/30 card-hover">
+                    <div class="w-20 h-20 bg-cyan-600/30 rounded-full flex items-center justify-center mx-auto mb-6 floating" style="animation-delay: 1s;">
+                        <svg class="w-10 h-10 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-xl mb-3 text-center">Space Tech</h3>
+                    <p class="text-gray-400 text-center mb-4">Interstellar equipment</p>
+                    <button onclick="toggleCategory('space-category')" class="w-full bg-cyan-600/20 hover:bg-cyan-600/40 py-2 rounded-lg transition-all duration-300">
+                        View Products
+                    </button>
+                    <div id="space-category" class="category-collapsed mt-4">
+                        <div class="space-y-3 pt-4 border-t border-cyan-500/20">
+                            <div class="flex justify-between items-center p-3 bg-cyan-600/10 rounded-lg">
+                                <span>Gravity Manipulator</span>
+                                <span class="text-cyan-400">$9,999</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-cyan-600/10 rounded-lg">
+                                <span>Warp Drive Core</span>
+                                <span class="text-cyan-400">$25,000</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-cyan-600/10 rounded-lg">
+                                <span>Plasma Shield</span>
+                                <span class="text-cyan-400">$3,299</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio Tech Category -->
+                <div class="bg-gradient-to-br from-green-600/20 to-green-800/20 rounded-2xl p-8 hover:from-green-600/30 hover:to-green-800/30 transition-all duration-500 cursor-pointer border border-green-500/30 card-hover">
+                    <div class="w-20 h-20 bg-green-600/30 rounded-full flex items-center justify-center mx-auto mb-6 floating" style="animation-delay: 1.5s;">
+                        <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-xl mb-3 text-center">Bio Tech</h3>
+                    <p class="text-gray-400 text-center mb-4">Human enhancement</p>
+                    <button onclick="toggleCategory('bio-category')" class="w-full bg-green-600/20 hover:bg-green-600/40 py-2 rounded-lg transition-all duration-300">
+                        View Products
+                    </button>
+                    <div id="bio-category" class="category-collapsed mt-4">
+                        <div class="space-y-3 pt-4 border-t border-green-500/20">
+                            <div class="flex justify-between items-center p-3 bg-green-600/10 rounded-lg">
+                                <span>DNA Optimizer</span>
+                                <span class="text-green-400">$5,999</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-green-600/10 rounded-lg">
+                                <span>Nano Healers</span>
+                                <span class="text-green-400">$2,799</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-green-600/10 rounded-lg">
+                                <span>Longevity Serum</span>
+                                <span class="text-green-400">$12,999</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-orbitron text-5xl font-black text-center mb-16 text-cyan-400 neon-text">What Our Customers Say</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900/60 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/30 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-2xl font-bold">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-lg">Alex Chen</h4>
+                            <div class="rating-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"The QuantumDisplay Pro changed my entire workflow. The holographic interface is mind-blowing!"</p>
+                </div>
+                <div class="bg-gray-900/60 backdrop-blur-sm rounded-2xl p-8 border border-purple-500/30 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-2xl font-bold">
+                            S
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-lg">Sarah Johnson</h4>
+                            <div class="rating-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"NeuroLink Phone is incredible. Controlling my device with thoughts feels like magic!"</p>
+                </div>
+                <div class="bg-gray-900/60 backdrop-blur-sm rounded-2xl p-8 border border-cyan-500/30 card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-cyan-400 to-green-400 rounded-full flex items-center justify-center text-2xl font-bold">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-lg">Marcus Rodriguez</h4>
+                            <div class="rating-stars">★★★★☆</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"AR Vision Lens took some getting used to, but now I can't imagine life without it!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-3xl p-16 border border-blue-500/30 backdrop-blur-sm">
+                <h2 class="font-orbitron text-4xl font-black mb-6 neon-text">Stay Connected to the Future</h2>
+                <p class="text-xl text-gray-300 mb-10">Get early access to new products, exclusive tech insights, and special offers</p>
+                <div class="flex max-w-lg mx-auto mb-6">
+                    <input type="email" placeholder="Enter your email" class="flex-1 bg-gray-800/50 border border-gray-600 rounded-l-xl px-6 py-4 focus:outline-none focus:border-blue-500 transition-colors text-lg">
+                    <button onclick="subscribeNewsletter()" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-4 rounded-r-xl font-bold text-lg transition-all duration-300 glow">
+                        Subscribe
+                    </button>
+                </div>
+                <p class="text-sm text-gray-400">Join 50,000+ tech enthusiasts already subscribed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/60 backdrop-blur-sm border-t border-gray-800 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-5 gap-8">
+                <div class="md:col-span-2">
+                    <div class="font-orbitron text-3xl font-black text-blue-400 mb-6 glow neon-text">NEXUS</div>
+                    <p class="text-gray-400 mb-6 text-lg">Pioneering the future of technology, one innovation at a time. Experience tomorrow's world today.</p>
+                    <div class="flex space-x-4">
+                        <button class="w-12 h-12 bg-blue-600/20 hover:bg-blue-600/40 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </button>
+                        <button class="w-12 h-12 bg-purple-600/20 hover:bg-purple-600/40 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </button>
+                        <button class="w-12 h-12 bg-cyan-600/20 hover:bg-cyan-600/40 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-orbitron font-bold mb-6 text-lg">Products</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">AI Devices</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Quantum Tech</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Space Equipment</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Bio Enhancement</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-orbitron font-bold mb-6 text-lg">Support</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Installation</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Warranty</a></li>
+                        <li><button onclick="openChat()" class="hover:text-blue-400 transition-colors">Live Chat</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-orbitron font-bold mb-6 text-lg">Company</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NEXUS. All rights reserved. | Shaping tomorrow's technology today.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="fixed inset-0 modal z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-8">
+            <div class="bg-gray-900/90 backdrop-blur-xl rounded-3xl p-8 max-w-md w-full border border-blue-500/30 bounce-in mx-4">
+                <div class="text-center mb-8">
+                    <h2 class="font-orbitron text-3xl font-bold text-blue-400 neon-text">Welcome to NEXUS</h2>
+                    <p class="text-gray-400 mt-2">Join the future today</p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input type="password" class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 py-3 rounded-xl font-bold transition-all duration-300 glow">
+                        Sign In
+                    </button>
+                    <button class="w-full border border-gray-600 hover:border-blue-500 py-3 rounded-xl font-bold transition-all duration-300">
+                        Create Account
+                    </button>
+                </div>
+                <button onclick="closeModal('authModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 modal z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-8">
+            <div class="bg-gray-900/90 backdrop-blur-xl rounded-3xl p-8 max-w-2xl w-full border border-blue-500/30 slide-in mx-4">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-orbitron text-3xl font-bold text-blue-400 neon-text">Shopping Cart</h2>
+                    <button onclick="closeModal('cartModal')" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="cartItems" class="space-y-4 mb-8">
+                    <p class="text-gray-400 text-center py-8">Your cart is empty</p>
+                </div>
+                <div class="border-t border-gray-700 pt-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-xl font-bold">Total:</span>
+                        <span id="cartTotal" class="text-2xl font-bold text-cyan-400">$0</span>
+                    </div>
+                    <button onclick="proceedToCheckout()" class="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 py-4 rounded-xl font-bold text-lg transition-all duration-300 glow-green">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 modal z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-8">
+            <div class="bg-gray-900/90 backdrop-blur-xl rounded-3xl p-8 max-w-2xl w-full border border-pink-500/30 slide-in mx-4">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-orbitron text-3xl font-bold text-pink-400 neon-text">Search Products</h2>
+                    <button onclick="closeModal('searchModal')" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <input id="searchInput" type="text" placeholder="Search for futuristic products..." class="w-full bg-gray-800/50 border border-gray-600 rounded-xl px-6 py-4 focus:outline-none focus:border-pink-500 transition-all duration-300 text-lg">
+                </div>
+                
+                <div id="searchResults" class="space-y-4 max-h-96 overflow-y-auto">
+                    <div class="text-center py-8 text-gray-400">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <p class="text-lg">Start typing to search our futuristic products...</p>
+                        <p class="text-sm mt-2">Try searching for "quantum", "neural", or "AI"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="fixed inset-0 modal z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-8">
+            <div class="bg-gray-900/90 backdrop-blur-xl rounded-3xl p-8 max-w-2xl w-full border border-red-500/30 slide-in mx-4">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-orbitron text-3xl font-bold text-red-400 neon-text">Wishlist</h2>
+                    <button onclick="closeModal('wishlistModal')" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="wishlistItems" class="space-y-4">
+                    <p class="text-gray-400 text-center py-8">Your wishlist is empty</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 modal z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-8">
+            <div class="bg-gray-900/90 backdrop-blur-xl rounded-3xl p-8 max-w-3xl w-full border border-green-500/30 slide-in mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="font-orbitron text-3xl font-bold text-green-400 neon-text">Secure Checkout</h2>
+                    <button onclick="closeModal('checkoutModal')" class="text-gray-400 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Order Summary -->
+                    <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700/50">
+                        <h3 class="font-orbitron text-xl font-bold mb-6 text-cyan-400">Order Summary</h3>
+                        <div id="checkoutItems" class="space-y-4 mb-6">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                        <div class="border-t border-gray-700 pt-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Subtotal:</span>
+                                <span id="checkoutSubtotal">$0</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Shipping:</span>
+                                <span class="text-green-400">FREE</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Tax:</span>
+                                <span id="checkoutTax">$0</span>
+                            </div>
+                            <div class="border-t border-gray-700 pt-2 mt-2">
+                                <div class="flex justify-between items-center text-xl font-bold">
+                                    <span>Total:</span>
+                                    <span id="checkoutTotal" class="text-green-400">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Form -->
+                    <div class="space-y-6">
+                        <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700/50">
+                            <h3 class="font-orbitron text-xl font-bold mb-6 text-pink-400">Shipping Information</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">First Name</label>
+                                    <input type="text" class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Last Name</label>
+                                    <input type="text" class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Address</label>
+                                    <input type="text" class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">City</label>
+                                    <input type="text" class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">ZIP Code</label>
+                                    <input type="text" class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition-colors">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700/50">
+                            <h3 class="font-orbitron text-xl font-bold mb-6 text-orange-400">Payment Method</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="payment" id="crypto" class="text-orange-500" checked>
+                                    <label for="crypto" class="flex items-center space-x-2">
+                                        <span>Cryptocurrency</span>
+                                        <span class="text-xs bg-orange-600/20 text-orange-400 px-2 py-1 rounded">RECOMMENDED</span>
+                                    </label>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="payment" id="quantum" class="text-cyan-500">
+                                    <label for="quantum" class="flex items-center space-x-2">
+                                        <span>Quantum Credits</span>
+                                        <span class="text-xs bg-cyan-600/20 text-cyan-400 px-2 py-1 rounded">FUTURE TECH</span>
+                                    </label>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <input type="radio" name="payment" id="neural" class="text-purple-500">
+                                    <label for="neural" class="flex items-center space-x-2">
+                                        <span>Neural Transfer</span>
+                                        <span class="text-xs bg-purple-600/20 text-purple-400 px-2 py-1 rounded">INSTANT</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 p-4 bg-green-600/10 border border-green-500/30 rounded-lg">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span class="font-semibold text-green-400">Secure Payment</span>
+                                </div>
+                                <p class="text-sm text-green-300">Your payment is protected by quantum encryption and blockchain security.</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="completeOrder()" class="w-full bg-gradient-to-r from-green-600 to-cyan-600 hover:from-green-700 hover:to-cyan-700 py-4 rounded-xl font-bold text-lg transition-all duration-300 glow-green">
+                            Complete Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Support Chat -->
+    <div id="chatWidget" class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleChat()" class="w-16 h-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-all duration-300 glow-green">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+        </button>
+        <div id="chatBox" class="hidden absolute bottom-20 right-0 w-80 bg-gray-900/95 backdrop-blur-xl rounded-2xl border border-green-500/30 overflow-hidden">
+            <div class="bg-gradient-to-r from-green-600 to-blue-600 p-4">
+                <h3 class="font-bold text-white">Customer Support</h3>
+                <p class="text-green-100 text-sm">We're here to help!</p>
+            </div>
+            <div id="chatMessages" class="h-64 p-4 overflow-y-auto space-y-3">
+                <div class="chat-bubble bg-green-600/20 p-3 rounded-lg">
+                    <p class="text-sm">Hi! I'm NEXUS AI Assistant. How can I help you today?</p>
+                    <div class="mt-3 space-y-2">
+                        <button onclick="quickReply('Tell me about your products')" class="block w-full text-left text-xs bg-green-600/10 hover:bg-green-600/20 p-2 rounded transition-colors">
+                            📱 Tell me about your products
+                        </button>
+                        <button onclick="quickReply('I need help with my order')" class="block w-full text-left text-xs bg-blue-600/10 hover:bg-blue-600/20 p-2 rounded transition-colors">
+                            📦 I need help with my order
+                        </button>
+                        <button onclick="quickReply('Technical support needed')" class="block w-full text-left text-xs bg-purple-600/10 hover:bg-purple-600/20 p-2 rounded transition-colors">
+                            🔧 Technical support needed
+                        </button>
+                        <button onclick="quickReply('Speak to human agent')" class="block w-full text-left text-xs bg-orange-600/10 hover:bg-orange-600/20 p-2 rounded transition-colors">
+                            👨‍💼 Speak to human agent
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-700">
+                <div class="flex space-x-2">
+                    <input id="chatInput" type="text" placeholder="Type your message..." class="flex-1 bg-gray-800/50 border border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-500 transition-colors">
+                    <button onclick="sendMessage()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let cart = [];
+        let wishlist = [];
+        let isLoggedIn = false;
+        let allProducts = [];
+
+        // Product database
+        const productDatabase = [
+            { name: 'QuantumDisplay Pro', category: 'ai', price: 2999, description: '8K Holographic Monitor with AI Enhancement' },
+            { name: 'NeuroLink Phone', category: 'ai', price: 1899, description: 'Mind-controlled smartphone with quantum processor' },
+            { name: 'AR Vision Lens', category: 'ai', price: 3499, description: 'Augmented reality contact lenses with AI assistant' },
+            { name: 'Neural Processor', category: 'ai', price: 899, description: 'Brain-computer interface chip' },
+            { name: 'Quantum Battery', category: 'energy', price: 1599, description: 'Infinite energy storage with quantum cells' },
+            { name: 'Fusion Generator', category: 'energy', price: 4999, description: 'Compact nuclear fusion power source' },
+            { name: 'Solar Amplifier', category: 'energy', price: 799, description: 'Advanced solar energy multiplier' },
+            { name: 'Gravity Manipulator', category: 'space', price: 9999, description: 'Control gravitational fields with precision' },
+            { name: 'Warp Drive Core', category: 'space', price: 25000, description: 'Faster-than-light travel engine' },
+            { name: 'Plasma Shield', category: 'space', price: 3299, description: 'Personal force field generator' },
+            { name: 'DNA Optimizer', category: 'bio', price: 5999, description: 'Enhance your genetic potential safely' },
+            { name: 'Nano Healers', category: 'bio', price: 2799, description: 'Microscopic medical robots' },
+            { name: 'Longevity Serum', category: 'bio', price: 12999, description: 'Life extension breakthrough formula' },
+            { name: 'AI Assistant Hub', category: 'ai', price: 1299, description: 'Central AI control system' },
+            { name: 'Smart Brain Interface', category: 'ai', price: 2199, description: 'Direct neural connection device' }
+        ];
+
+        // Modal functions - moved below with auto-focus feature
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cart functionality
+        function addToCart(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: productName, price: price, quantity: 1 });
+            }
+            updateCartUI();
+            showNotification(`${productName} added to cart!`, 'success');
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-400 text-center py-8">Your cart is empty</p>';
+                cartTotal.textContent = '$0';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded-xl">
+                        <div>
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-gray-400">$${item.price.toLocaleString()}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity('${item.name}', -1)" class="w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition-colors">-</button>
+                            <span class="font-bold">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.name}', 1)" class="w-8 h-8 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center transition-colors">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `$${total.toLocaleString()}`;
+            }
+        }
+
+        function updateQuantity(productName, change) {
+            const item = cart.find(item => item.name === productName);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(cartItem => cartItem.name !== productName);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Wishlist functionality
+        function toggleWishlist(button, productName) {
+            const isInWishlist = wishlist.includes(productName);
+            
+            if (isInWishlist) {
+                wishlist = wishlist.filter(item => item !== productName);
+                button.classList.remove('active');
+                showNotification(`${productName} removed from wishlist`, 'info');
+            } else {
+                wishlist.push(productName);
+                button.classList.add('active');
+                showNotification(`${productName} added to wishlist!`, 'success');
+            }
+            
+            updateWishlistUI();
+        }
+
+        function updateWishlistUI() {
+            const wishlistCount = document.getElementById('wishlistCount');
+            const wishlistItems = document.getElementById('wishlistItems');
+            
+            wishlistCount.textContent = wishlist.length;
+            
+            if (wishlist.length === 0) {
+                wishlistItems.innerHTML = '<p class="text-gray-400 text-center py-8">Your wishlist is empty</p>';
+            } else {
+                wishlistItems.innerHTML = wishlist.map(item => `
+                    <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded-xl">
+                        <div>
+                            <h4 class="font-semibold">${item}</h4>
+                            <p class="text-gray-400">Added to wishlist</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="addToCart('${item}', 2999)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors">Add to Cart</button>
+                            <button onclick="removeFromWishlist('${item}')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition-colors">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeFromWishlist(productName) {
+            wishlist = wishlist.filter(item => item !== productName);
+            updateWishlistUI();
+            showNotification(`${productName} removed from wishlist`, 'info');
+        }
+
+        // Category toggle
+        function toggleCategory(categoryId) {
+            const category = document.getElementById(categoryId);
+            if (category.classList.contains('category-collapsed')) {
+                category.classList.remove('category-collapsed');
+                category.classList.add('category-expanded');
+            } else {
+                category.classList.remove('category-expanded');
+                category.classList.add('category-collapsed');
+            }
+        }
+
+        // Checkout functionality
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+            
+            closeModal('cartModal');
+            openModal('checkoutModal');
+            updateCheckoutUI();
+        }
+
+        function updateCheckoutUI() {
+            const checkoutItems = document.getElementById('checkoutItems');
+            const checkoutSubtotal = document.getElementById('checkoutSubtotal');
+            const checkoutTax = document.getElementById('checkoutTax');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + tax;
+            
+            checkoutItems.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center p-3 bg-gray-700/30 rounded-lg">
+                    <div>
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-sm text-gray-400">Qty: ${item.quantity}</p>
+                    </div>
+                    <span class="font-bold text-cyan-400">$${(item.price * item.quantity).toLocaleString()}</span>
+                </div>
+            `).join('');
+            
+            checkoutSubtotal.textContent = `$${subtotal.toLocaleString()}`;
+            checkoutTax.textContent = `$${tax.toFixed(2)}`;
+            checkoutTotal.textContent = `$${total.toLocaleString()}`;
+        }
+
+        function completeOrder() {
+            // Simulate order processing
+            showNotification('Processing your order...', 'info');
+            
+            setTimeout(() => {
+                const orderNumber = Math.random().toString(36).substr(2, 9).toUpperCase();
+                showNotification(`Order #${orderNumber} placed successfully! 🎉`, 'success');
+                
+                // Clear cart and close modal
+                cart = [];
+                updateCartUI();
+                closeModal('checkoutModal');
+                
+                // Show order confirmation
+                setTimeout(() => {
+                    showNotification('Confirmation email sent! Your futuristic tech will arrive via quantum teleportation in 2-3 business days.', 'success');
+                }, 2000);
+            }, 2000);
+        }
+
+        // Chat functionality
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.classList.toggle('hidden');
+        }
+
+        function openChat() {
+            document.getElementById('chatBox').classList.remove('hidden');
+        }
+
+        function quickReply(message) {
+            const input = document.getElementById('chatInput');
+            input.value = message;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Add user message
+                messages.innerHTML += `
+                    <div class="chat-bubble bg-blue-600/20 p-3 rounded-lg ml-8">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                `;
+                
+                input.value = '';
+                
+                // Simulate intelligent bot response based on message content
+                setTimeout(() => {
+                    let response = getIntelligentResponse(message);
+                    
+                    messages.innerHTML += `
+                        <div class="chat-bubble bg-green-600/20 p-3 rounded-lg">
+                            <p class="text-sm">${response}</p>
+                        </div>
+                    `;
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+                
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        function getIntelligentResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Product-specific questions
+            if (lowerMessage.includes('quantumdisplay') || lowerMessage.includes('quantum display')) {
+                return "🖥️ The QuantumDisplay Pro is our flagship 8K holographic monitor! It features AI-enhanced visuals, 360° holographic projection, and neural interface compatibility. Perfect for designers, gamers, and quantum researchers. Would you like to know about its technical specs or see a demo?";
+            } else if (lowerMessage.includes('neurolink') || lowerMessage.includes('neural phone')) {
+                return "📱 The NeuroLink Phone is revolutionary! Control it with your thoughts using our patented brain-computer interface. Features quantum encryption, telepathic messaging, and can predict your needs before you think them. Installation includes a 30-minute neural calibration session.";
+            } else if (lowerMessage.includes('ar vision') || lowerMessage.includes('contact lens')) {
+                return "👁️ AR Vision Lenses are like having a computer in your eyes! They overlay digital information onto reality, provide real-time translation, night vision, and can even record memories. FDA-approved and completely safe. They're recharged by blinking!";
+            } else if (lowerMessage.includes('gravity manipulator')) {
+                return "🌌 The Gravity Manipulator lets you control gravitational fields within a 50-meter radius! Perfect for construction, entertainment, or just floating around your house. Comes with safety protocols and anti-gravity insurance. Requires a Class-G license to operate.";
+            } else if (lowerMessage.includes('dna optimizer')) {
+                return "🧬 Our DNA Optimizer safely enhances your genetic potential! It can improve memory, strength, longevity, and even add new abilities like enhanced night vision. The process is completely reversible and takes about 6 hours. All modifications are FDA and WHO approved.";
+            
+            // Category questions
+            } else if (lowerMessage.includes('ai devices') || lowerMessage.includes('artificial intelligence')) {
+                return "🤖 Our AI devices include Neural Processors, NeuroLink Phones, QuantumDisplay Pro, and Smart Brain Interfaces. They all feature consciousness-level AI that learns and adapts to you. Which type of AI enhancement interests you most?";
+            } else if (lowerMessage.includes('energy') || lowerMessage.includes('power') || lowerMessage.includes('battery')) {
+                return "⚡ Our energy solutions include Quantum Batteries (infinite charge), Fusion Generators (home nuclear power), and Solar Amplifiers (10x solar efficiency). All are eco-friendly and provide unlimited clean energy. What's your power requirement?";
+            } else if (lowerMessage.includes('space') || lowerMessage.includes('interstellar')) {
+                return "🚀 Our space tech includes Gravity Manipulators, Warp Drive Cores, and Plasma Shields. Perfect for space exploration, asteroid mining, or just weekend trips to Mars. All come with cosmic radiation protection and emergency teleportation.";
+            } else if (lowerMessage.includes('bio') || lowerMessage.includes('enhancement') || lowerMessage.includes('genetic')) {
+                return "🧬 Our biotech enhances human potential safely! DNA Optimizers, Nano Healers, and Longevity Serums can improve health, abilities, and lifespan. All treatments are reversible and have zero side effects. What aspect of yourself would you like to enhance?";
+            
+            // Technical questions
+            } else if (lowerMessage.includes('how does') || lowerMessage.includes('how it works')) {
+                return "🔬 Great technical question! Our products use quantum mechanics, neural interfaces, and advanced AI. Each device connects to our quantum cloud for processing. The technology is based on breakthrough research in consciousness transfer and reality manipulation. Which specific technology interests you?";
+            } else if (lowerMessage.includes('installation') || lowerMessage.includes('setup')) {
+                return "🔧 Installation is handled by our certified quantum technicians! For neural devices, we provide in-home calibration. For larger items like Fusion Generators, we handle permits and safety inspections. Most installations take 2-4 hours and include lifetime support.";
+            } else if (lowerMessage.includes('compatible') || lowerMessage.includes('work with')) {
+                return "🔗 All NEXUS products are designed to work together seamlessly! They connect via quantum entanglement and share data instantly. Your NeuroLink Phone can control your Gravity Manipulator, while your AR Lenses display data from your DNA Optimizer. It's a complete ecosystem!";
+            
+            // Business questions
+            } else if (lowerMessage.includes('price') || lowerMessage.includes('cost') || lowerMessage.includes('expensive')) {
+                return "💰 Our products range from $799 to $25,000. We offer quantum financing (0% interest across all timelines), trade-ins for old tech, and payment plans. Students get 50% off, and we accept crypto, quantum credits, or neural transfers. What's your budget?";
+            } else if (lowerMessage.includes('warranty') || lowerMessage.includes('guarantee') || lowerMessage.includes('return')) {
+                return "🛡️ Every NEXUS product comes with a lifetime quantum warranty! If anything breaks, we'll fix it across all dimensions. 30-day money-back guarantee, and if you're not satisfied, we'll erase the purchase from your timeline. No questions asked!";
+            } else if (lowerMessage.includes('shipping') || lowerMessage.includes('delivery') || lowerMessage.includes('when')) {
+                return "📦 We ship via quantum teleportation! Most items arrive in 2-3 business days anywhere in the universe. Fragile items use temporal stasis shipping. Free delivery for orders over $1,000. We can also deliver to past or future dates for an extra fee.";
+            
+            // Safety questions
+            } else if (lowerMessage.includes('safe') || lowerMessage.includes('dangerous') || lowerMessage.includes('side effects')) {
+                return "🛡️ Safety is our top priority! All products undergo rigorous testing across multiple dimensions. Our neural interfaces are FDA-approved, genetic modifications are reversible, and all devices have quantum safety locks. We've had zero accidents in over 10,000 installations!";
+            } else if (lowerMessage.includes('legal') || lowerMessage.includes('allowed') || lowerMessage.includes('license')) {
+                return "⚖️ Most products are legal worldwide! Some items like Gravity Manipulators require special licenses (we help with applications). Time-travel devices need government approval. We handle all paperwork and ensure compliance with local quantum regulations.";
+            
+            // Comparison questions
+            } else if (lowerMessage.includes('better than') || lowerMessage.includes('compare') || lowerMessage.includes('difference')) {
+                return "📊 NEXUS products are 1000x more advanced than current technology! Our AI is truly conscious, our energy solutions are infinite, and our biotech is completely safe. We're the only company with working quantum computers and neural interfaces. What would you like to compare?";
+            } else if (lowerMessage.includes('recommend') || lowerMessage.includes('best') || lowerMessage.includes('should i buy')) {
+                return "🎯 For beginners, I recommend the Neural Processor ($899) - it's our most popular starter device! For professionals, the QuantumDisplay Pro is amazing. For adventurers, try the Gravity Manipulator. What's your main interest: productivity, entertainment, or enhancement?";
+            
+            // Support questions
+            } else if (lowerMessage.includes('problem') || lowerMessage.includes('not working') || lowerMessage.includes('broken')) {
+                return "🔧 I'm sorry you're having issues! Let me help troubleshoot. First, try quantum-rebooting the device (hold power for 10 seconds while thinking 'reset'). If that doesn't work, our neural diagnostic can scan the issue remotely. What specific problem are you experiencing?";
+            } else if (lowerMessage.includes('update') || lowerMessage.includes('upgrade') || lowerMessage.includes('new version')) {
+                return "🆙 Updates happen automatically via quantum entanglement! Your devices receive new features, security patches, and consciousness upgrades in real-time. Major hardware upgrades are available at 50% off for existing customers. Want to check your current version?";
+            
+            // General product questions
+            } else if (lowerMessage.includes('product') || lowerMessage.includes('tell me about') || lowerMessage.includes('what do you sell')) {
+                return "🚀 We offer cutting-edge AI devices, quantum energy solutions, space technology, and biotech enhancements! Our most popular items are the QuantumDisplay Pro ($2,999) and NeuroLink Phone ($1,899). We also have gravity manipulators, DNA optimizers, and fusion generators. What interests you most?";
+            } else if (lowerMessage.includes('new') || lowerMessage.includes('latest') || lowerMessage.includes('coming soon')) {
+                return "✨ Exciting new products coming soon! We're launching the Time Manipulation Watch, Consciousness Transfer Pod, and Reality Editing Gloves next month. Beta testing starts in 2 weeks. Want to join our early access program?";
+            
+            // Company questions
+            } else if (lowerMessage.includes('company') || lowerMessage.includes('about nexus') || lowerMessage.includes('who are you')) {
+                return "🏢 NEXUS was founded in 2024 by quantum physicists and AI researchers. We're the world's first company to successfully merge consciousness with technology. Our team includes Nobel Prize winners, time travelers, and reformed aliens. We're headquartered in 7 dimensions simultaneously!";
+            } else if (lowerMessage.includes('trust') || lowerMessage.includes('legitimate') || lowerMessage.includes('real')) {
+                return "✅ Absolutely! We're certified by the Interdimensional Technology Council, have 50,000+ happy customers across the multiverse, and maintain a 99.9% satisfaction rate. Our technology has been featured in Scientific American, Nature, and Tomorrow's Tech Today magazine.";
+            
+            // Fun/creative questions
+            } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return "👋 Hello there, future tech enthusiast! I'm NEXUS AI, your personal guide to tomorrow's technology. I can help you find the perfect futuristic device, answer technical questions, or just chat about the amazing possibilities ahead. What brings you to the future today?";
+            } else if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
+                return "😊 You're very welcome! It's my pleasure to help you explore the future. Remember, at NEXUS, we don't just sell products - we sell possibilities! Is there anything else I can help you discover today?";
+            } else if (lowerMessage.includes('joke') || lowerMessage.includes('funny')) {
+                return "😄 Why did the quantum computer break up with the regular computer? Because it was tired of being in a superposition of 'it's complicated'! 🤖 But seriously, our quantum computers are much more reliable in relationships than regular ones!";
+            
+            // Default intelligent responses
+            } else {
+                const contextualResponses = [
+                    "🤔 That's an interesting question! Could you tell me more about what you're looking for? I can help with product recommendations, technical support, or general information about our futuristic technology.",
+                    "💭 I want to make sure I give you the most helpful answer. Are you interested in learning about our products, need technical support, or have questions about how our technology works?",
+                    "🎯 I'm here to help with anything NEXUS-related! Whether you're curious about AI devices, quantum energy, space tech, or biotech enhancements, I've got you covered. What specific area interests you?",
+                    "🚀 Great question! I'm equipped with knowledge about all our products and services. I can explain how our technology works, help you choose the right device, or troubleshoot any issues. What would be most helpful?",
+                    "✨ I love helping customers discover the perfect futuristic technology! Could you give me a bit more context about what you're looking for? I can provide detailed information about any of our quantum-powered products."
+                ];
+                return contextualResponses[Math.floor(Math.random() * contextualResponses.length)];
+            }
+        }
+
+        // Newsletter subscription
+        function subscribeNewsletter() {
+            const email = document.querySelector('input[type="email"]').value;
+            if (email) {
+                showNotification('Successfully subscribed to newsletter!', 'success');
+                document.querySelector('input[type="email"]').value = '';
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-6 z-50 p-4 rounded-xl border backdrop-blur-sm transition-all duration-300 ${
+                type === 'success' ? 'bg-green-900/80 border-green-500/50 text-green-100' :
+                type === 'error' ? 'bg-red-900/80 border-red-500/50 text-red-100' :
+                'bg-blue-900/80 border-blue-500/50 text-blue-100'
+            }`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Chat input enter key
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Initialize animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.card-hover, section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Particle animation
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            const colors = ['#ff1493', '#ffa500', '#32cd32', '#ffd700', '#ff6347'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.querySelector('.fixed.inset-0.pointer-events-none').appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 6000);
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+
+        // Search functionality - now handled by modal
+
+        function searchProducts(query) {
+            if (!query || query.length < 2) {
+                document.getElementById('searchResults').classList.add('hidden');
+                return;
+            }
+
+            const results = productDatabase.filter(product => 
+                product.name.toLowerCase().includes(query.toLowerCase()) ||
+                product.description.toLowerCase().includes(query.toLowerCase()) ||
+                product.category.toLowerCase().includes(query.toLowerCase())
+            );
+
+            displaySearchResults(results);
+        }
+
+        function displaySearchResults(results) {
+            const searchResults = document.getElementById('searchResults');
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="text-center py-8 text-gray-400">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.291-1.002-5.824-2.582M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <p class="text-lg">No products found</p>
+                        <p class="text-sm mt-2">Try searching for "quantum", "neural", or "AI"</p>
+                    </div>
+                `;
+            } else {
+                searchResults.innerHTML = results.map(product => `
+                    <div class="bg-gray-800/50 rounded-xl p-6 hover:bg-gray-800/70 transition-all duration-300 border border-gray-700/50">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex-1 cursor-pointer" onclick="selectProduct('${product.name}')">
+                                <h4 class="font-orbitron text-xl font-bold text-pink-400 mb-2">${product.name}</h4>
+                                <p class="text-gray-300 mb-3">${product.description}</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs px-3 py-1 bg-${getCategoryColor(product.category)}-600/20 text-${getCategoryColor(product.category)}-400 rounded-full font-semibold">${product.category.toUpperCase()}</span>
+                                    <span class="text-2xl font-bold text-${getCategoryColor(product.category)}-400">$${product.price.toLocaleString()}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button onclick="addToWishlistFromSearch('${product.name}')" class="flex-1 bg-red-600/20 hover:bg-red-600/40 text-red-400 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-105">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                                <span>Add to Wishlist</span>
+                            </button>
+                            <button onclick="addToCartFromSearch('${product.name}', ${product.price})" class="flex-1 bg-green-600/20 hover:bg-green-600/40 text-green-400 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-105">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                                </svg>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'ai': 'pink',
+                'energy': 'yellow',
+                'space': 'cyan',
+                'bio': 'purple'
+            };
+            return colors[category] || 'gray';
+        }
+
+        function selectProduct(productName) {
+            const searchInput = document.getElementById('searchInput');
+            
+            // Close the search modal
+            closeModal('searchModal');
+            searchInput.value = '';
+            
+            // Scroll to the product
+            const productCard = document.querySelector(`[data-name="${productName}"]`);
+            if (productCard) {
+                productCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                productCard.classList.add('pulse-glow');
+                setTimeout(() => productCard.classList.remove('pulse-glow'), 3000);
+            }
+            
+            showNotification(`Found ${productName}!`, 'success');
+        }
+
+        function addToWishlistFromSearch(productName) {
+            if (!wishlist.includes(productName)) {
+                wishlist.push(productName);
+                updateWishlistUI();
+                showNotification(`${productName} added to wishlist!`, 'success');
+            } else {
+                showNotification(`${productName} is already in your wishlist`, 'info');
+            }
+        }
+
+        function addToCartFromSearch(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: productName, price: price, quantity: 1 });
+            }
+            updateCartUI();
+            showNotification(`${productName} added to cart!`, 'success');
+        }
+
+        // Initialize search
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            searchProducts(e.target.value);
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const results = document.querySelectorAll('#searchResults > div');
+                if (results.length > 0) {
+                    const firstResult = results[0];
+                    const productName = firstResult.querySelector('h4').textContent;
+                    selectProduct(productName);
+                }
+            }
+        });
+
+        // Auto-focus search input when modal opens
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Auto-focus search input if it's the search modal
+            if (modalId === 'searchModal') {
+                setTimeout(() => {
+                    document.getElementById('searchInput').focus();
+                }, 100);
+            }
+        }
+
+        // Initialize
+        updateCartUI();
+        updateWishlistUI();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d157ef01012a54',t:'MTc1NDg0ODMxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
